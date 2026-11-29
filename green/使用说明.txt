@@ -1,0 +1,69 @@
+﻿Marmoset Toolbag 5 简体中文语言包 —— 使用说明
+================================================
+
+适用版本：Marmoset Toolbag 5（5.0.3.2，build 5032）
+汉化范围：菜单、面板标题、按钮、下拉选项、工具提示与说明文字
+
+原理
+----
+语言包不修改 toolbag.exe，也不修改 data\text\english.txt。
+它只往安装目录新增三个文件：
+
+    Toolbag5ChineseLauncher.exe    启动器
+    Toolbag5ChineseRuntime.dll     运行时
+    Toolbag5Chinese.dat            译文与补丁数据
+
+启动器以挂起方式启动 Toolbag，在程序开始执行前注入运行时；运行时在内存里
+替换界面文字，并把对 english.txt 的读取重定向到语言包自带的译文。
+原程序文件始终是原版，所以卸载只需删除这三个文件。
+
+安装（安装包版）
+----------------
+双击 Toolbag5-Chinese-Patch-*.exe，选择 Toolbag 5 安装目录。
+静默安装：
+    Toolbag5-Chinese-Patch-*.exe /S
+    Toolbag5-Chinese-Patch-*.exe /S /dir="D:\Program Files\Marmoset\Toolbag 5"
+
+安装后请用桌面上的「Toolbag 5 中文版」启动。
+直接双击 toolbag.exe 仍然是英文界面 —— 这是正常的，原程序没有被改动。
+
+卸载：
+    设置 → 应用 → Marmoset Toolbag 5 简体中文语言包 → 卸载
+或：
+    Toolbag5-Chinese-Patch-*.exe /uninstall
+
+安装（绿色版）
+--------------
+把绿色版压缩包解压到任意位置（不要解压进安装目录），运行「安装.bat」，
+脚本会自动查找 Toolbag 安装目录，找不到时可以手动粘贴路径。
+
+    安装.bat          安装语言包
+    卸载.bat          卸载，恢复英文
+    查看状态.bat      显示安装位置、文件与运行日志
+    创建快捷方式.bat  重建桌面快捷方式
+
+绿色版不写注册表，只往安装目录新增三个文件和一个 chinese_patch.json 状态文件。
+
+常见问题
+--------
+Q：界面还是英文？
+A：请确认是用「Toolbag 5 中文版」快捷方式（或 Toolbag5ChineseLauncher.exe）启动的。
+   如果这样启动仍是英文，查看安装目录下的 Toolbag5ChineseRuntime.log：
+   - “补丁数据加载失败” → Toolbag5Chinese.dat 缺失或损坏
+   - “有跳过项”         → 当前 Toolbag 版本与语言包不一致，未匹配的文本保持英文
+
+Q：汉化会影响 Toolbag 更新或文件校验吗？
+A：不会。原程序文件从未被写入，更新程序看到的仍是原始 toolbag.exe。
+
+Q：顶部工作区标签（Animate、Classic 等）会汉化吗？
+A：会。通过「Toolbag 5 中文版」启动时，内置工作区显示为
+   动画 / 经典 / 渲染 / 设置 / 纹理；关闭 Toolbag 后自动恢复英文文件名，
+   不会改动你的配置。你自己新建或改名的 workspace 保持原名。
+
+Q：杀毒软件提示风险？
+A：语言包用 DLL 注入实现界面文字替换，这是汉化工具的常见做法。
+   它不联网、不修改系统设置、退出 Toolbag 后即消失。
+   不放心可以卸载，或自行从源码编译。
+
+本项目只分发界面翻译与加载工具，不包含 Marmoset 的任何程序文件。
+请先自行安装正版软件。Marmoset 与 Toolbag 是 Marmoset LLC 的商标。
